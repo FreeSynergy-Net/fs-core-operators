@@ -8,6 +8,8 @@ use crate::{Missing, Operator, Outcome, Refusal};
 ///
 /// A finding is DATA, never a `No`: a `No` means the input cannot be checked (unreadable, wrong kind). The finding type `F` is
 /// the kind of the finding object; this crate does not depend on it.
+///
+/// A gate calls [`findings`], never `decide` directly: matching a `Nothing` of `decide` as clean would pass an input the check did not read.
 pub trait Check<F>: Operator<Yes = Vec<F>> {}
 
 /// Why a check gave no list.
