@@ -32,6 +32,10 @@ impl Generated {
 ///
 /// The bytes must never carry text of the input as code unescaped: what a generator writes may run later (a generated test file runs in a
 /// build), so every value of the input passes a typed writer or is refused.
+///
+/// A caller asks a generator with [`generated`], never with `decide` directly (the helper keeps "nothing to make" apart from an empty file).
+/// The digest of a result is the digest of the INPUT it was made from: a check of a written result compares it with a NEW generation from the
+/// input, never with a digest the result carries in itself (whoever edits the result could rewrite that digest too).
 pub trait Generate: Operator<Yes = Generated> {}
 
 /// Why a generator gave nothing.
@@ -45,7 +49,7 @@ pub enum Ungenerated {
     Nothing,
 }
 
-/// Ask a generator for its result: a yes is the result, a nothing is [`Ungenerated::Nothing`] (never an empty file), a no or a not-yet is [`Ungenerated`] too.
+/// Ask a generator for its result: a yes with bytes is the result (a yes with no bytes is [`Ungenerated::Nothing`] too), a nothing is [`Ungenerated::Nothing`] (never an empty file), a no or a not-yet is [`Ungenerated`] too.
 ///
 /// # Errors
 /// [`Ungenerated`] when the input cannot be generated from, something is missing, or there is nothing to make.
@@ -54,6 +58,7 @@ where
     G: Generate + ?Sized,
 {
     match generator.decide(input) {
+        Outcome::Yes(result) if result.bytes.is_empty() => Err(Ungenerated::Nothing),
         Outcome::Yes(result) => Ok(result),
         Outcome::Nothing => Err(Ungenerated::Nothing),
         Outcome::No(refusal) => Err(Ungenerated::No(refusal)),

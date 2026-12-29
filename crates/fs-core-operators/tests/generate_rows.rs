@@ -57,3 +57,27 @@ fn a_refused_input_is_a_refusal_that_names_the_operator() {
 fn a_generator_is_pure() {
     row_pure(&Digits, &5);
 }
+
+/// A generator that says yes with no bytes.
+struct Empty;
+
+impl Operator for Empty {
+    type Input = u32;
+    type Yes = Generated;
+    fn name(&self) -> &'static str {
+        "empty"
+    }
+    fn version(&self) -> u32 {
+        1
+    }
+    fn decide(&self, _input: &u32) -> Outcome<Generated> {
+        Outcome::Yes(Generated::new(Vec::new(), "count:0", "text/plain"))
+    }
+}
+
+impl Generate for Empty {}
+
+#[test]
+fn a_yes_with_no_bytes_is_nothing_never_an_empty_file() {
+    assert_eq!(generated(&Empty, &1), Err(Ungenerated::Nothing));
+}
