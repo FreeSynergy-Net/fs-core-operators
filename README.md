@@ -1,6 +1,6 @@
 # fs-core-operators
 
-The home of the operator base trait (one family repo for all operator kinds). A library crate with no dependencies. Local first head, not released.
+The home of the operator base trait (one family repo for all operator kinds). A library crate with no dependencies. First version 0.1.0 (working version, only lightly tested, may change).
 
 ## What it is
 
