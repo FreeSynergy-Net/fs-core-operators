@@ -1,0 +1,14 @@
+[package]
+name = "fs-operator"
+description = "The operator base trait: objects in, a typed outcome out (yes, no with a reason, nothing, not yet), Filter and Guard, the All composite, and the settings floor"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = ["freesynergy"]
+keywords = ["operator", "filter", "decision", "policy"]
+categories = ["algorithms"]
+
+[dependencies]
