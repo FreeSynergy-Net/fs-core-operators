@@ -17,6 +17,7 @@ pub mod all;
 pub mod check;
 pub mod filter;
 pub mod floor;
+pub mod generate;
 pub mod kit;
 pub mod outcome;
 pub mod settings;
@@ -25,6 +26,7 @@ pub use all::All;
 pub use check::{Check, Unchecked, findings};
 pub use filter::{Filter, Guard, admits};
 pub use floor::{Direction, Floor, FloorBroken};
+pub use generate::{Generate, Generated, Ungenerated, generated};
 pub use outcome::{Missing, Outcome, Refusal};
 pub use settings::{FloorRead, OperatorSettings, Reading, Record, SettingValue};
 
