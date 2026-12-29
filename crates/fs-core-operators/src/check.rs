@@ -21,7 +21,7 @@ pub enum Unchecked {
     NoOpinion,
 }
 
-/// Ask a check for its findings: a yes is the list, a nothing is an empty list (no opinion, no finding), a no or a not-yet is `Unchecked`.
+/// Ask a check for its findings: a yes is the list (empty = clean), a nothing is `Unchecked::NoOpinion` (never an empty list), a no or a not-yet is `Unchecked` too.
 ///
 /// # Errors
 /// `Unchecked` when the input cannot be checked, something is missing, or the check has no opinion.
