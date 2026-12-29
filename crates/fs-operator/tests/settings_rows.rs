@@ -3,7 +3,7 @@
 use std::cell::RefCell;
 use std::collections::BTreeMap;
 
-use fs_operator::{Floor, OperatorSettings, Reading, SettingValue};
+use fs_operator::{Floor, FloorRead, OperatorSettings, Reading, SettingValue};
 
 /// A settings input a test can change after a record was made.
 struct Sheet(RefCell<BTreeMap<String, SettingValue>>);
@@ -89,4 +89,19 @@ fn an_unset_floored_key_uses_the_code_floor_and_records_it() {
         reading.into_record().get("quorum"),
         Some(&SettingValue::Number(3))
     );
+}
+
+#[test]
+fn a_floored_read_of_a_wrong_kind_refuses_and_records_nothing() {
+    let sheet = Sheet::with("quorum", 5);
+    sheet
+        .0
+        .borrow_mut()
+        .insert("quorum".to_owned(), SettingValue::Text("five".to_owned()));
+    let mut reading = Reading::new(&sheet);
+    assert_eq!(
+        reading.get_floored("quorum", Floor::at_least(3)),
+        Err(FloorRead::WrongKind)
+    );
+    assert_eq!(reading.into_record().get("quorum"), None);
 }

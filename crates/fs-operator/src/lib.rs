@@ -24,7 +24,7 @@ pub use all::All;
 pub use filter::{Filter, Guard, admits};
 pub use floor::{Direction, Floor, FloorBroken};
 pub use outcome::{Missing, Outcome, Refusal};
-pub use settings::{OperatorSettings, Reading, Record, SettingValue};
+pub use settings::{FloorRead, OperatorSettings, Reading, Record, SettingValue};
 
 /// An operator: objects in, one [`Outcome`] out. Pure and without side effects.
 pub trait Operator {

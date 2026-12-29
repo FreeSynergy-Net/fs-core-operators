@@ -64,14 +64,14 @@ struct Even;
 impl Operator for Even {
     type Input = u32;
     type Yes = ();
-    fn name(&self) -> &str {
+    fn name(&self) -> &'static str {
         "even"
     }
     fn version(&self) -> u32 {
         1
     }
     fn decide(&self, input: &u32) -> Outcome<()> {
-        if input % 2 == 0 {
+        if input.is_multiple_of(2) {
             Outcome::Yes(())
         } else {
             Outcome::no("even", "odd")

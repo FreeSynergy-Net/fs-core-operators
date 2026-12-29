@@ -12,3 +12,5 @@ What is left to complete THIS repo. Tick the line in the same commit that does t
 - [ ] Guard (fs-operator-guard, C4): the sealed tree type, registry, binding, human-only making, fail-closed errors/panics/timeouts, revision-bound pass (G4), AND with the compiled floor (G6). `Guard` here is only the marker; it is not sealed because the guard repo implements it.
 - [ ] Signature operators `verify` and `sign` (fs-operator-signature, C16/C3), schedule (C8), tally (C8), theme (C15): consumers move onto this trait.
 - [ ] Stream mode, Router / Distributor / Aggregator shapes, purity "same registry revision" (K2), transformer order (K1): papers say later or card; not invented here.
+- [ ] `Refusal`: a BOUNDED typed detail (named facts, capped count and length, no free text) if two consumers need it (C8 nesting adapters are the first).
+- [ ] check.yml pin moves at the pin round (K4).

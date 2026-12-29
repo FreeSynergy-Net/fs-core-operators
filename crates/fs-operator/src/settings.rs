@@ -8,6 +8,21 @@ use std::collections::BTreeMap;
 
 use crate::floor::{Floor, FloorBroken};
 
+/// Why a floored read refused.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum FloorRead {
+    /// The setting is looser than the code floor.
+    Looser(FloorBroken<i64>),
+    /// The key holds a value of the wrong kind (not a number).
+    WrongKind,
+}
+
+impl From<FloorBroken<i64>> for FloorRead {
+    fn from(broken: FloorBroken<i64>) -> Self {
+        Self::Looser(broken)
+    }
+}
+
 /// A setting value. A minimal stand-in until the core value type is released (card in CHECKLIST.md).
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum SettingValue {
@@ -81,20 +96,19 @@ impl<'a, S: OperatorSettings + ?Sized> Reading<'a, S> {
         Some(found)
     }
 
-    /// Read a number against a code floor: the code floor when the key is not set (or not a number),
-    /// else the setting when it is equal or stricter. The value used is copied into the record.
+    /// Read a number against a code floor: the code floor when the key is not set, else the setting
+    /// when it is equal or stricter. The value used is copied into the record.
     ///
     /// # Errors
-    /// `FloorBroken` when the setting is looser than the floor; nothing is recorded then.
-    pub fn get_floored(&mut self, key: &str, floor: Floor<i64>) -> Result<i64, FloorBroken<i64>> {
-        let Some(SettingValue::Number(wanted)) = self.source.value(key) else {
-            let used = floor.get();
-            self.record
-                .values
-                .insert(key.to_owned(), SettingValue::Number(used));
-            return Ok(used);
+    /// `FloorRead::Looser` when the setting is looser than the floor, `FloorRead::WrongKind` when the
+    /// key holds a value that is not a number (never silently replaced by the floor); nothing is
+    /// recorded then.
+    pub fn get_floored(&mut self, key: &str, floor: Floor<i64>) -> Result<i64, FloorRead> {
+        let used = match self.source.value(key) {
+            None => floor.get(),
+            Some(SettingValue::Number(wanted)) => floor.tighten(wanted)?.get(),
+            Some(_) => return Err(FloorRead::WrongKind),
         };
-        let used = floor.tighten(wanted)?.get();
         self.record
             .values
             .insert(key.to_owned(), SettingValue::Number(used));
