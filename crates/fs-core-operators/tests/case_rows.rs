@@ -35,7 +35,12 @@ fn a_table_that_matches_passes() {
         &Even,
         &[
             case(4, Promise::Yes(4)),
-            case(3, Promise::No { code: "number.odd".into() }),
+            case(
+                3,
+                Promise::No {
+                    code: "number.odd".into(),
+                },
+            ),
             case(0, Promise::Nothing),
         ],
     );
@@ -48,7 +53,12 @@ fn one_panic_lists_every_failed_case() {
             &Even,
             &[
                 case(4, Promise::Yes(5)),
-                case(3, Promise::No { code: "number.even".into() }),
+                case(
+                    3,
+                    Promise::No {
+                        code: "number.even".into(),
+                    },
+                ),
                 case(2, Promise::Yes(2)),
             ],
         );
@@ -68,7 +78,10 @@ fn a_refusal_by_another_name_fails_the_case() {
     let result = std::panic::catch_unwind(|| {
         row_cases(
             &FakeNamed(other),
-            &[Case { given: 1, promised: Promise::No { code: "x".into() } }],
+            &[Case {
+                given: 1,
+                promised: Promise::No { code: "x".into() },
+            }],
         );
     });
     assert!(result.is_err());
@@ -95,5 +108,19 @@ impl Operator for FakeNamed {
 fn fail_closed_accepts_a_no_and_refuses_a_yes() {
     row_fail_closed(&FakeOperator::<u32>::no("closed", "unreadable"), &1);
     row_fail_closed(&FakeOperator::<u32>::not_yet("closed", "unreadable"), &1);
-    assert!(std::panic::catch_unwind(|| row_fail_closed(&FakeOperator::<u32>::yes("open"), &1)).is_err());
+    assert!(
+        std::panic::catch_unwind(|| row_fail_closed(&FakeOperator::<u32>::yes("open"), &1))
+            .is_err()
+    );
+}
+
+#[test]
+fn an_empty_table_is_refused() {
+    assert!(std::panic::catch_unwind(|| row_cases(&Even, &[])).is_err());
+}
+
+#[test]
+fn fail_closed_refuses_a_refusal_by_another_name() {
+    let other = FakeNamed(FakeOperator::<u32>::no("someone-else", "x"));
+    assert!(std::panic::catch_unwind(|| row_fail_closed(&other, &1)).is_err());
 }

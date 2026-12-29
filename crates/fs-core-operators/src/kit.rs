@@ -136,14 +136,23 @@ where
     O::Input: Sized,
     O::Yes: PartialEq + std::fmt::Debug,
 {
+    assert!(
+        !cases.is_empty(),
+        "{}: row_cases needs at least one case",
+        operator.name()
+    );
     let mut failed: Vec<String> = Vec::new();
     for (index, case) in cases.iter().enumerate() {
         let got = operator.decide(&case.given);
         let name = operator.name();
         let ok = match (&case.promised, &got) {
             (Promise::Yes(want), Outcome::Yes(have)) => want == have,
-            (Promise::No { code }, Outcome::No(refusal)) => refusal.by == name && &refusal.code == code,
-            (Promise::NotYet { code }, Outcome::NotYet(missing)) => missing.by == name && &missing.code == code,
+            (Promise::No { code }, Outcome::No(refusal)) => {
+                refusal.by == name && &refusal.code == code
+            }
+            (Promise::NotYet { code }, Outcome::NotYet(missing)) => {
+                missing.by == name && &missing.code == code
+            }
             (Promise::Nothing, Outcome::Nothing) => true,
             _ => false,
         };
@@ -159,7 +168,9 @@ where
         }))
         .is_err()
         {
-            failed.push(format!("{name} case {index}: not pure or does not name itself"));
+            failed.push(format!(
+                "{name} case {index}: not pure or does not name itself"
+            ));
         }
     }
     assert!(failed.is_empty(), "{}", failed.join("\n"));
@@ -170,11 +181,16 @@ where
 /// # Panics
 /// When the answer is a yes or nothing.
 pub fn row_fail_closed<O: Operator + ?Sized>(operator: &O, unreadable: &O::Input) {
-    match operator.decide(unreadable) {
-        Outcome::No(_) | Outcome::NotYet(_) => {}
+    let (by, name) = match operator.decide(unreadable) {
+        Outcome::No(refusal) => (refusal.by, operator.name()),
+        Outcome::NotYet(missing) => (missing.by, operator.name()),
         Outcome::Yes(_) | Outcome::Nothing => panic!(
             "{} must fail closed on an unreadable input (a no or a not-yet)",
             operator.name()
         ),
-    }
+    };
+    assert_eq!(
+        by, name,
+        "a fail-closed refusal must name the operator that gave it"
+    );
 }
