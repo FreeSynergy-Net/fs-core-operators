@@ -96,3 +96,85 @@ pub fn row_names_itself<O: Operator + ?Sized>(operator: &O, input: &O::Input) {
 }
 
 impl<I: ?Sized> crate::Filter for FakeOperator<I> {}
+
+/// What a case promises: the answer without the name of the operator (the row checks that `by` is the operator's own name).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Promise<Y> {
+    /// A yes carrying this value.
+    Yes(Y),
+    /// A no with this code.
+    No {
+        /// The refusal code.
+        code: String,
+    },
+    /// A not-yet with this code.
+    NotYet {
+        /// The missing-thing code.
+        code: String,
+    },
+    /// Nothing: the operator has no opinion.
+    Nothing,
+}
+
+/// One row of a table: an input and the answer it must get.
+#[derive(Clone, Debug)]
+pub struct Case<I, Y> {
+    /// The input given to the operator.
+    pub given: I,
+    /// The answer promised for it.
+    pub promised: Promise<Y>,
+}
+
+/// Row: every case gets its promised answer (a yes with an equal value; a no or a not-yet named by the operator itself with the promised code; nothing only when
+/// promised), and every case is pure and names itself. All failed rows are listed in ONE panic.
+///
+/// # Panics
+/// When a case does not get its promised answer, naming the operator, the case index, the promise and the answer.
+pub fn row_cases<O>(operator: &O, cases: &[Case<O::Input, O::Yes>])
+where
+    O: Operator + ?Sized,
+    O::Input: Sized,
+    O::Yes: PartialEq + std::fmt::Debug,
+{
+    let mut failed: Vec<String> = Vec::new();
+    for (index, case) in cases.iter().enumerate() {
+        let got = operator.decide(&case.given);
+        let name = operator.name();
+        let ok = match (&case.promised, &got) {
+            (Promise::Yes(want), Outcome::Yes(have)) => want == have,
+            (Promise::No { code }, Outcome::No(refusal)) => refusal.by == name && &refusal.code == code,
+            (Promise::NotYet { code }, Outcome::NotYet(missing)) => missing.by == name && &missing.code == code,
+            (Promise::Nothing, Outcome::Nothing) => true,
+            _ => false,
+        };
+        if !ok {
+            failed.push(format!(
+                "{name} case {index}: promised {:?} got {got:?}",
+                case.promised
+            ));
+        }
+        if std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+            row_pure(operator, &case.given);
+            row_names_itself(operator, &case.given);
+        }))
+        .is_err()
+        {
+            failed.push(format!("{name} case {index}: not pure or does not name itself"));
+        }
+    }
+    assert!(failed.is_empty(), "{}", failed.join("\n"));
+}
+
+/// Row: an input the operator cannot read gets a no or a not-yet, never a yes and never nothing (fail closed).
+///
+/// # Panics
+/// When the answer is a yes or nothing.
+pub fn row_fail_closed<O: Operator + ?Sized>(operator: &O, unreadable: &O::Input) {
+    match operator.decide(unreadable) {
+        Outcome::No(_) | Outcome::NotYet(_) => {}
+        Outcome::Yes(_) | Outcome::Nothing => panic!(
+            "{} must fail closed on an unreadable input (a no or a not-yet)",
+            operator.name()
+        ),
+    }
+}
