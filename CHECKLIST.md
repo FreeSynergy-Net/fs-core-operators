@@ -14,3 +14,4 @@ What is left to complete THIS repo. Tick the line in the same commit that does t
 - [ ] Stream mode, Router / Distributor / Aggregator shapes, purity "same registry revision" (K2), transformer order (K1): papers say later or card; not invented here.
 - [ ] `Refusal`: a BOUNDED typed detail (named facts, capped count and length, no free text) if two consumers need it (C8 nesting adapters are the first).
 - [ ] check.yml pin moves at the pin round (K4).
+- [ ] Cargo.lock (A2 K3): the program-code check refuses a Cargo.lock in a repo named `fs-<name>` ("a program is never compiled"); a core-family check wants one. The repo name decides: rename to a core-family name or drop K3 (A2/S to rule).
