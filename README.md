@@ -1,4 +1,4 @@
-# fs-operator
+# fs-core-operator
 
 The home of the operator base trait (decided 28.12.2026: one family repo, never `fs-core-operator`). A library crate with no dependencies. Local first head, not released.
 
@@ -12,6 +12,6 @@ The home of the operator base trait (decided 28.12.2026: one family repo, never 
 6. `OperatorSettings`: the settings input an operator reads (the second parent of a settings object). The operator reads no config of its own. `Reading` copies every value it reads into a `Record`; a replay reads the `Record` (it is itself an `OperatorSettings`), never today's setting.
 7. `kit`: `FakeOperator`, `row_pure`, `row_names_itself`.
 
-Rows are in `crates/fs-operator/tests/`.
+Rows are in `crates/fs-core-operator/tests/`.
 
 Written with the help of Claude (Anthropic).

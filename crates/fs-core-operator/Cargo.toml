@@ -1,5 +1,5 @@
 [package]
-name = "fs-operator"
+name = "fs-core-operator"
 description = "The operator base trait: objects in, a typed outcome out (yes, no with a reason, nothing, not yet), Filter and Guard, the All composite, and the settings floor"
 version.workspace = true
 edition.workspace = true

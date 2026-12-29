@@ -3,7 +3,7 @@
 use std::cell::RefCell;
 use std::collections::BTreeMap;
 
-use fs_operator::{Floor, FloorRead, OperatorSettings, Reading, SettingValue};
+use fs_core_operator::{Floor, FloorRead, OperatorSettings, Reading, SettingValue};
 
 /// A settings input a test can change after a record was made.
 struct Sheet(RefCell<BTreeMap<String, SettingValue>>);

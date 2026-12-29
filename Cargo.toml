@@ -1,11 +1,11 @@
 [workspace]
 resolver = "2"
-members = ["crates/fs-operator"]
+members = ["crates/fs-core-operator"]
 
 [workspace.package]
 version = "0.1.0"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 authors = ["FreeSynergy <support@freesynergy.net>"]
-repository = "https://github.com/FreeSynergy-Net/fs-operator"
+repository = "https://github.com/FreeSynergy-Net/fs-core-operator"
 rust-version = "1.95"

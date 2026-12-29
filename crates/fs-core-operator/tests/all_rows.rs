@@ -1,7 +1,7 @@
 //! Rows: `All` ordering, and Filter/Guard are Operators.
 
-use fs_operator::kit::{FakeOperator, row_names_itself, row_pure};
-use fs_operator::{All, Filter, Guard, Operator, Outcome, admits};
+use fs_core_operator::kit::{FakeOperator, row_names_itself, row_pure};
+use fs_core_operator::{All, Filter, Guard, Operator, Outcome, admits};
 
 type Member = Box<dyn Operator<Input = u32, Yes = ()>>;
 

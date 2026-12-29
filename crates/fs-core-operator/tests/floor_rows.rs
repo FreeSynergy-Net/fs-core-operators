@@ -1,6 +1,6 @@
 //! Rows: a floor is only tightened, never loosened.
 
-use fs_operator::{Floor, FloorBroken};
+use fs_core_operator::{Floor, FloorBroken};
 
 #[test]
 fn a_minimum_refuses_a_lower_value() {
