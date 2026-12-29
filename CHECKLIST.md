@@ -9,8 +9,8 @@ What is left to complete THIS repo. Tick the line in the same commit that does t
 - [ ] `All` with no member or only `Nothing` members answers `Nothing`; the papers do not say. Guard mode (G2: an empty allow-list refuses) is the guard's reading via `admits`; confirm with the advisors.
 - [ ] No `Or`, `Not`, k-of-n composites: Filter outside security mode keeps NOT/deny-lists (paper rule 2), a guard has none (user 24.12.). Add when a first user needs them.
 - [ ] Compared kind / condition as a settings object (Q58): the filter kind narrows its input parent; the check lives with the object host, not in this trait.
-- [ ] Guard (fs-core-operators-guard): the sealed tree type, registry, binding, human-only making, fail-closed errors/panics/timeouts, revision-bound pass (G4), AND with the compiled floor (G6). `Guard` here is only the marker; it is not sealed because the guard repo implements it.
-- [ ] Signature operators `verify` and `sign` (fs-core-operators-signature), schedule (module event), tally (module decisions), theme (module themes): consumers move onto this trait.
+- [ ] Guard (fs-operator-guard): the sealed tree type, registry, binding, human-only making, fail-closed errors/panics/timeouts, revision-bound pass (G4), AND with the compiled floor (G6). `Guard` here is only the marker; it is not sealed because the guard repo implements it.
+- [ ] Signature operators `verify` and `sign` (fs-operator-signature), schedule (module event), tally (module decisions), theme (module themes): consumers move onto this trait.
 - [ ] Stream mode, Router / Distributor / Aggregator shapes, purity "same registry revision" (K2), transformer order (K1): papers say later or card; not invented here.
 - [ ] `Refusal`: a BOUNDED typed detail (named facts, capped count and length, no free text) if two consumers need it (the nesting rules of fs-module-groups are the first).
 - [ ] check.yml pin moves at the pin round (K4).

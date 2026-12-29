@@ -10,7 +10,7 @@ pub trait Filter: Operator<Yes = ()> {}
 
 /// A guard: a filter under the fixed security reading. Only a yes lets something through; every other
 /// answer is a refusal (fail closed). Binding and making a guard are human-only and live in the guard
-/// repo; this trait only names the type. Security code takes the sealed guard type of `fs-core-operators-guard`,
+/// repo; this trait only names the type. Security code takes the sealed guard type of `fs-operator-guard`,
 /// never `impl Guard` or `dyn Guard` from outside.
 pub trait Guard: Filter {}
 
