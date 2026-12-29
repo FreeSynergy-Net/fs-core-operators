@@ -14,6 +14,7 @@
 //! 5. A `Record` holds copies of the setting values an operator used; a replay reads the copies.
 
 pub mod all;
+pub mod check;
 pub mod filter;
 pub mod floor;
 pub mod kit;
@@ -21,6 +22,7 @@ pub mod outcome;
 pub mod settings;
 
 pub use all::All;
+pub use check::{Check, Unchecked, findings};
 pub use filter::{Filter, Guard, admits};
 pub use floor::{Direction, Floor, FloorBroken};
 pub use outcome::{Missing, Outcome, Refusal};

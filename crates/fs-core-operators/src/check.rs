@@ -1,0 +1,36 @@
+//! Check: the operator kind that turns an input into a list of findings.
+//!
+//! Pattern: extends chain of marker traits (Operator -> Check); a finding is data, never a refusal.
+
+use crate::{Missing, Operator, Outcome, Refusal};
+
+/// A check: code (or any input) goes in, the list of findings comes out (an empty list is a clean input).
+///
+/// A finding is DATA, never a `No`: a `No` means the input cannot be checked (unreadable, wrong kind). The finding type `F` is
+/// the kind of the finding object; this crate does not depend on it.
+pub trait Check<F>: Operator<Yes = Vec<F>> {}
+
+/// Why a check gave no list.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Unchecked {
+    /// The input cannot be checked.
+    No(Refusal),
+    /// The check needs something that is not there yet.
+    NotYet(Missing),
+}
+
+/// Ask a check for its findings: a yes is the list, a nothing is an empty list (no opinion, no finding), a no or a not-yet is `Unchecked`.
+///
+/// # Errors
+/// `Unchecked` when the input cannot be checked or something is missing.
+pub fn findings<C, F>(check: &C, input: &C::Input) -> Result<Vec<F>, Unchecked>
+where
+    C: Check<F> + ?Sized,
+{
+    match check.decide(input) {
+        Outcome::Yes(list) => Ok(list),
+        Outcome::Nothing => Ok(Vec::new()),
+        Outcome::No(refusal) => Err(Unchecked::No(refusal)),
+        Outcome::NotYet(missing) => Err(Unchecked::NotYet(missing)),
+    }
+}
