@@ -19,6 +19,9 @@ impl Operator for NoOdd {
         if input.is_empty() {
             return Outcome::no("no-odd", "list.empty");
         }
+        if input.first() == Some(&0) {
+            return Outcome::Nothing;
+        }
         Outcome::Yes(input.iter().copied().filter(|n| n % 2 == 1).collect())
     }
 }
@@ -42,4 +45,10 @@ fn an_unreadable_input_is_unchecked_never_a_panic() {
 fn a_check_is_total_pure_and_names_itself() {
     row_pure(&NoOdd, &vec![1, 2, 3]);
     row_names_itself(&NoOdd, &Vec::new());
+}
+
+#[test]
+fn no_opinion_is_never_a_clean_empty_list() {
+    assert_eq!(findings(&NoOdd, &vec![0, 2]), Err(Unchecked::NoOpinion));
+    assert_ne!(findings(&NoOdd, &vec![0, 2]), Ok(Vec::new()));
 }

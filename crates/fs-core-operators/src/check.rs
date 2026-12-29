@@ -17,19 +17,21 @@ pub enum Unchecked {
     No(Refusal),
     /// The check needs something that is not there yet.
     NotYet(Missing),
+    /// The check has no opinion on this input (a language or file kind it does not read). This is NOT a clean input: a gate must not pass it.
+    NoOpinion,
 }
 
 /// Ask a check for its findings: a yes is the list, a nothing is an empty list (no opinion, no finding), a no or a not-yet is `Unchecked`.
 ///
 /// # Errors
-/// `Unchecked` when the input cannot be checked or something is missing.
+/// `Unchecked` when the input cannot be checked, something is missing, or the check has no opinion.
 pub fn findings<C, F>(check: &C, input: &C::Input) -> Result<Vec<F>, Unchecked>
 where
     C: Check<F> + ?Sized,
 {
     match check.decide(input) {
         Outcome::Yes(list) => Ok(list),
-        Outcome::Nothing => Ok(Vec::new()),
+        Outcome::Nothing => Err(Unchecked::NoOpinion),
         Outcome::No(refusal) => Err(Unchecked::No(refusal)),
         Outcome::NotYet(missing) => Err(Unchecked::NotYet(missing)),
     }
